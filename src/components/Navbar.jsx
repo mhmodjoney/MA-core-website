@@ -1,25 +1,29 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { AnimatePresence } from 'framer-motion'
+import { ThemeContext, LanguageContext } from '../App'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { theme, toggleTheme } = React.useContext(ThemeContext)
+  const { language, toggleLanguage } = React.useContext(LanguageContext)
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
     }
+
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Contact', href: '#contact' }
+    { name: language === 'ar' ? 'الرئيسية' : 'Home', href: '#home' },
+    { name: language === 'ar' ? 'من نحن' : 'About', href: '#about' },
+    { name: language === 'ar' ? 'خدماتنا' : 'Services', href: '#services' },
+    { name: language === 'ar' ? 'أعمالنا' : 'Portfolio', href: '#portfolio' },
+    { name: language === 'ar' ? 'اتصل بنا' : 'Contact', href: '#contact' }
   ]
 
   const scrollToSection = (href) => {
@@ -53,7 +57,7 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className={`flex items-baseline space-x-8 ${language === 'ar' ? 'space-x-reverse' : ''}`}>
               {navItems.map((item) => (
                 <motion.button
                   key={item.name}
@@ -66,11 +70,61 @@ const Navbar = () => {
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-blue transition-all duration-300 group-hover:w-full"></span>
                 </motion.button>
               ))}
+              
+              {/* Theme and Language Toggle Buttons */}
+              <div className={`flex items-center space-x-4 ${language === 'ar' ? 'space-x-reverse' : ''}`}>
+                {/* Language Toggle */}
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={toggleLanguage}
+                  className="px-3 py-2 rounded-md text-sm font-medium bg-dark-card text-neon-blue hover:bg-neon-blue/20 transition-all duration-200 border border-neon-blue/30"
+                >
+                  {language === 'ar' ? 'EN' : 'عربي'}
+                </motion.button>
+                
+                {/* Theme Toggle with Enhanced Lamp Effect */}
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={toggleTheme}
+                  className="px-3 py-2 rounded-md text-sm font-medium bg-dark-card text-yellow-400 hover:bg-yellow-400/20 transition-all duration-200 border border-yellow-400/30 lamp-effect relative overflow-hidden group"
+                >
+                  {theme === 'dark' ? '☀️' : '🌙'}
+                  {/* Enhanced lamp glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/30 via-orange-400/20 to-amber-400/30 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-md"></div>
+                  {/* Coffee-inspired accent */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-amber-600/10 via-brown-600/5 to-yellow-500/10 opacity-0 group-hover:opacity-100 transition-all duration-700 rounded-md"></div>
+                </motion.button>
+              </div>
             </div>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center space-x-2">
+            {/* Theme and Language Toggle for Mobile */}
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleLanguage}
+              className="px-2 py-1 rounded text-xs font-medium bg-dark-card text-neon-blue hover:bg-neon-blue/20 transition-all duration-200 border border-neon-blue/30"
+            >
+              {language === 'ar' ? 'EN' : 'عربي'}
+            </motion.button>
+            
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleTheme}
+              className="px-2 py-1 rounded text-xs font-medium bg-dark-card text-yellow-400 hover:bg-yellow-400/20 transition-all duration-200 border border-yellow-400/30 lamp-effect relative overflow-hidden group"
+            >
+              {theme === 'dark' ? '☀️' : '🌙'}
+              {/* Enhanced lamp glow effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/30 via-orange-400/20 to-amber-400/30 opacity-0 group-hover:opacity-100 transition-all duration-500 rounded"></div>
+              {/* Coffee-inspired accent */}
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-600/10 via-brown-600/5 to-yellow-500/10 opacity-0 group-hover:opacity-100 transition-all duration-700 rounded"></div>
+            </motion.button>
+            
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

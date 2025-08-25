@@ -1,15 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-dark-bg text-white font-tech;
-    font-feature-settings: "rlig" 1, "calt" 1;
+  :root {
+    /* Dark Theme (Default) */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #1a1a1a;
+    --bg-border: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --neon-blue: #00d4ff;
+    --neon-purple: #8b5cf6;
+    --neon-green: #10b981;
   }
-  
+
+  [data-theme="light"] {
+    /* Light Theme - Sophisticated Coffee Shop Aesthetic with Better Contrast */
+    --bg-primary: #faf8f5; /* Warm off-white/cream - like a latte */
+    --bg-secondary: #f5f2ed; /* Slightly darker cream - like cappuccino foam */
+    --bg-card: #ffffff; /* Pure white cards - like fresh milk */
+    --bg-border: #e8e0d8; /* Warm beige border - like coffee with cream */
+    --text-primary: #1a0d00; /* Much darker brown - like black coffee for better contrast */
+    --text-secondary: #3d2b1a; /* Darker medium brown - like dark roast for clarity */
+    --text-muted: #6b4c2a; /* Darker muted brown - like medium-dark roast */
+    --neon-blue: #1e40af; /* Deep blue - like blue mountain coffee */
+    --neon-purple: #6d28d9; /* Rich purple - like purple coffee beans */
+    --neon-green: #047857; /* Deep green - like green coffee */
+    
+    /* Coffee-inspired accent colors */
+    --coffee-cream: #fdf6e3;
+    --coffee-milk: #f8f4f0;
+    --coffee-brown: #8b4513;
+    --coffee-gold: #daa520;
+    --coffee-mocha: #8b4513;
+  }
+
   html {
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', 'Noto Naskh Arabic', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] {
+    text-align: right;
+  }
+
+  /* RTL spacing adjustments */
+  [dir="rtl"] .space-x-2 > * + * {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  [dir="rtl"] .space-x-3 > * + * {
+    margin-left: 0;
+    margin-right: 0.75rem;
+  }
+
+  [dir="rtl"] .space-x-4 > * + * {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  [dir="rtl"] .space-x-6 > * + * {
+    margin-left: 0;
+    margin-right: 1.5rem;
+  }
+
+  [dir="rtl"] .space-x-8 > * + * {
+    margin-left: 0;
+    margin-right: 2rem;
+  }
+
+  [dir="rtl"] .ml-2 {
+    margin-left: 0;
+    margin-right: 0.5rem;
+  }
+
+  [dir="rtl"] .ml-3 {
+    margin-left: 0;
+    margin-right: 0.75rem;
+  }
+
+  [dir="rtl"] .ml-4 {
+    margin-left: 0;
+    margin-right: 1rem;
+  }
+
+  [dir="rtl"] .ml-6 {
+    margin-left: 0;
+    margin-right: 1.5rem;
+  }
+
+  [dir="rtl"] .ml-8 {
+    margin-left: 0;
+    margin-right: 2rem;
+  }
+
+  [dir="rtl"] .ml-10 {
+    margin-left: 0;
+    margin-right: 2.5rem;
+  }
+
+  [dir="rtl"] .mr-2 {
+    margin-right: 0;
+    margin-left: 0.5rem;
+  }
+
+  [dir="rtl"] .mr-3 {
+    margin-right: 0;
+    margin-left: 0.75rem;
+  }
+
+  [dir="rtl"] .mr-4 {
+    margin-right: 0;
+    margin-left: 1rem;
+  }
+
+  [dir="rtl"] .mr-6 {
+    margin-right: 0;
+    margin-left: 1.5rem;
+  }
+
+  [dir="rtl"] .mr-8 {
+    margin-right: 0;
+    margin-left: 2rem;
+  }
+
+  [dir="rtl"] .mr-10 {
+    margin-right: 0;
+    margin-left: 2.5rem;
+  }
+
+  /* RTL padding adjustments */
+  [dir="rtl"] .pl-2 {
+    padding-left: 0;
+    padding-right: 0.5rem;
+  }
+
+  [dir="rtl"] .pl-3 {
+    padding-left: 0;
+    padding-right: 0.75rem;
+  }
+
+  [dir="rtl"] .pl-4 {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+
+  [dir="rtl"] .pl-6 {
+    padding-left: 0;
+    padding-right: 1.5rem;
+  }
+
+  [dir="rtl"] .pl-8 {
+    padding-left: 0;
+    padding-right: 2rem;
+  }
+
+  [dir="rtl"] .pr-2 {
+    padding-right: 0;
+    padding-left: 0.5rem;
+  }
+
+  [dir="rtl"] .pr-3 {
+    padding-right: 0;
+    padding-left: 0.75rem;
+  }
+
+  [dir="rtl"] .pr-4 {
+    padding-right: 0;
+    padding-left: 1rem;
+  }
+
+  [dir="rtl"] .pr-6 {
+    padding-right: 0;
+    padding-left: 1.5rem;
+  }
+
+  [dir="rtl"] .pr-8 {
+    padding-right: 0;
+    padding-left: 2rem;
+  }
+
+  .dark {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #1a1a1a;
+    --bg-border: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --neon-blue: #00d4ff;
+    --neon-purple: #8b5cf6;
+    --neon-green: #10b981;
+  }
+
+  .light {
+    --bg-primary: #faf8f5; /* Warm off-white/cream - like a latte */
+    --bg-secondary: #f5f2ed; /* Slightly darker cream - like cappuccino foam */
+    --bg-card: #ffffff; /* Pure white cards - like fresh milk */
+    --bg-border: #e8e0d8; /* Warm beige border - like coffee with cream */
+    --text-primary: #1a0d00; /* Much darker brown - like black coffee for better contrast */
+    --text-secondary: #3d2b1a; /* Darker medium brown - like dark roast for clarity */
+    --text-muted: #6b4c2a; /* Darker muted brown - like medium-dark roast */
+    --neon-blue: #1e40af; /* Deep blue - like blue mountain coffee */
+    --neon-purple: #6d28d9; /* Rich purple - like purple coffee beans */
+    --neon-green: #047857; /* Deep green - like green coffee */
+    
+    /* Coffee-inspired accent colors */
+    --coffee-cream: #fdf6e3;
+    --coffee-milk: #f8f4f0;
+    --coffee-brown: #8b4513;
+    --coffee-gold: #daa520;
+    --coffee-mocha: #8b4513;
+  }
+
+  /* Font Classes */
+  .font-futura {
+    font-family: 'Orbitron', 'Noto Naskh Arabic', sans-serif;
+  }
+
+  .font-tech {
+    font-family: 'Rajdhani', 'Noto Naskh Arabic', sans-serif;
+  }
+
+  .font-arabic {
+    font-family: 'Noto Naskh Arabic', 'Rajdhani', sans-serif;
   }
 }
 
@@ -17,13 +244,201 @@
   .neon-glow {
     text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
   }
-  
+
   .glass-effect {
-    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+    background: rgba(26, 26, 26, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
-  
+
+  .light .glass-effect {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(45, 27, 14, 0.1);
+    backdrop-filter: blur(10px);
+  }
+
   .gradient-text {
-    @apply bg-gradient-to-r from-neon-blue via-neon-purple to-neon-green bg-clip-text text-transparent;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Lamp effect for theme toggle */
+  .lamp-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lamp-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .lamp-effect:hover::before {
+    opacity: 1;
+  }
+
+  .lamp-effect:active::before {
+    opacity: 0.8;
+  }
+
+  /* Light mode specific enhancements with better contrast */
+  .light .bg-dark-card\/50 {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(45, 27, 14, 0.1);
+  }
+
+  .light .border-dark-border {
+    border-color: var(--bg-border);
+  }
+
+  .light .text-gray-300 {
+    color: var(--text-secondary);
+  }
+
+  .light .text-gray-400 {
+    color: var(--text-muted);
+  }
+
+  .light .bg-dark-bg {
+    background-color: var(--bg-primary);
+  }
+
+  .light .bg-dark-card {
+    background-color: var(--bg-card);
+  }
+
+  /* Coffee-inspired light mode enhancements */
+  .light .bg-dark-card\/95 {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(139, 69, 19, 0.15);
+  }
+
+  .light .border-neon-blue\/20 {
+    border-color: rgba(30, 64, 175, 0.2);
+  }
+
+  .light .border-neon-blue\/40 {
+    border-color: rgba(30, 64, 175, 0.4);
+  }
+
+  .light .hover\:border-neon-blue\/40:hover {
+    border-color: rgba(30, 64, 175, 0.4);
+  }
+
+  .light .hover\:bg-neon-blue\/20:hover {
+    background-color: rgba(30, 64, 175, 0.2);
+  }
+
+  .light .hover\:text-neon-blue:hover {
+    color: var(--neon-blue);
+  }
+
+  .light .hover\:bg-neon-purple\/20:hover {
+    background-color: rgba(109, 40, 217, 0.2);
+  }
+
+  .light .hover\:bg-neon-green\/20:hover {
+    background-color: rgba(4, 120, 87, 0.2);
+  }
+
+  .light .bg-neon-blue\/20 {
+    background-color: rgba(30, 64, 175, 0.2);
+  }
+
+  .light .bg-neon-purple\/20 {
+    background-color: rgba(109, 40, 217, 0.2);
+  }
+
+  .light .bg-neon-green\/20 {
+    background-color: rgba(4, 120, 87, 0.2);
+  }
+
+  .light .border-neon-blue\/30 {
+    border-color: rgba(30, 64, 175, 0.3);
+  }
+
+  .light .border-neon-purple\/30 {
+    border-color: rgba(109, 40, 217, 0.3);
+  }
+
+  .light .border-neon-green\/30 {
+    border-color: rgba(4, 120, 87, 0.3);
+  }
+
+  .light .bg-dark-border\/50 {
+    background-color: rgba(139, 69, 19, 0.1);
+  }
+
+  /* Enhanced text visibility for light mode */
+  .light .text-white {
+    color: var(--text-primary) !important;
+  }
+
+  .light .text-gray-300 {
+    color: var(--text-secondary) !important;
+  }
+
+  .light .text-gray-400 {
+    color: var(--text-muted) !important;
+  }
+
+  /* Make navigation text more visible in light mode */
+  .light .text-gray-300.hover\:text-neon-blue {
+    color: var(--text-secondary) !important;
+  }
+
+  .light .text-gray-300.hover\:text-neon-blue:hover {
+    color: var(--neon-blue) !important;
+  }
+
+  /* Ensure all text is visible in light mode */
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    color: var(--text-primary) !important;
+  }
+
+  .light p {
+    color: var(--text-secondary) !important;
+  }
+
+  .light span {
+    color: inherit;
+  }
+
+  /* Force navigation text to be visible in light mode */
+  .light nav .text-gray-300 {
+    color: var(--text-secondary) !important;
+  }
+
+  .light nav .text-gray-300:hover {
+    color: var(--neon-blue) !important;
+  }
+
+  /* Ensure all navigation elements are visible */
+  .light button.text-gray-300 {
+    color: var(--text-secondary) !important;
+  }
+
+  .light button.text-gray-300:hover {
+    color: var(--neon-blue) !important;
+  }
+
+  /* Make sure Arabic text is clearly visible */
+  .light [dir="rtl"] .text-gray-300 {
+    color: var(--text-secondary) !important;
+  }
+
+  .light [dir="rtl"] .text-gray-300:hover {
+    color: var(--neon-blue) !important;
   }
 }
 
@@ -33,13 +448,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-dark-bg;
+  background: var(--bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-neon-blue/50 rounded-full;
+  background: var(--neon-blue);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-neon-blue;
+  background: var(--neon-purple);
 }
